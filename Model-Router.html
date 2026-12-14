@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You're the Model Router</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f4f7ff;background:radial-gradient(ellipse at 50% 0,#182447,transparent 65%),#080e1e;min-height:100vh;font:17px/1.42 system-ui,sans-serif}main{width:min(1100px,94%);margin:auto;padding:22px 0}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(24px,3vw,39px);letter-spacing:-1.5px}em{font-style:normal;color:#79e4ff}button,select{font:inherit;font-weight:600;color:inherit;background:#141f38;border:1px solid #38496c;border-radius:11px;padding:10px 15px;cursor:pointer}button:hover:enabled,select:hover{border-color:white;background-color:#233254}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #ffda7e;outline-offset:3px}nav>*{font-size:15px}small,.label{font:bold 13px/1.5 monospace;letter-spacing:1.7px;text-transform:uppercase;color:#acbbd9}section{margin-top:20px}.track{display:flex;gap:6px;flex:1;max-width:260px}.track i{height:5px;flex:1;background:#324363;border-radius:4px}.track .on{background:#64dcff;box-shadow:0 0 10px #28bcff88}
+.request,.box,dialog{background:#101b33;border:1px solid #334568;border-radius:18px;padding:20px;color:inherit}.request{text-align:center;background:radial-gradient(ellipse at bottom,#223760,transparent 90%),#111e38;border-color:#45608a;position:relative;margin-top:12px}.request h2{font-size:clamp(21px,2.15vw,30px);line-height:1.32;max-width:940px;margin:7px auto 0;letter-spacing:-.45px}.request small{color:#7de6ff}.wire{display:block;width:100%;height:46px;overflow:visible}.pulse{stroke-dasharray:8 92;animation:flow 2.3s linear infinite;filter:drop-shadow(0 0 4px currentColor)}@keyframes flow{to{stroke-dashoffset:-100}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.model{position:relative;border:1px solid color-mix(in srgb,var(--c) 45%,#14203b);background:radial-gradient(ellipse at 50% 27%,color-mix(in srgb,var(--c) 18%,transparent),transparent 68%),#10192f;padding:15px;border-radius:18px;text-align:center;transition:.18s;display:flex;flex-direction:column;align-items:center}.model:enabled:hover{transform:translateY(-4px);border-color:var(--c)}.model:disabled{opacity:1}.model strong{font-size:clamp(19px,1.8vw,25px);letter-spacing:-.5px}.model svg{width:128px;height:100px;filter:drop-shadow(0 0 9px color-mix(in srgb,var(--c) 42%,transparent));color:var(--c)}.model b,.model span{position:absolute;color:var(--c);top:14px}.model b{left:16px;border:1px solid;border-radius:8px;width:31px;line-height:29px}.model span{right:16px;font-size:22px}.model p{font-size:16px;font-weight:450;color:#c2cfea;margin:4px 0}.best{box-shadow:0 0 0 2px var(--c),0 0 25px #57f3ff20}.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}.team{padding:14px 18px;border-left:4px solid var(--t)}.team strong{color:var(--t);font-size:20px}.team p{margin-top:5px}.muted,footer{color:#afbfde;font-size:15px}.action{background:#80e9ff;color:#06162a;border-color:transparent;padding:12px 24px}.action:hover:enabled{background:#bbf3ff}.active{border-color:var(--t)}footer{margin-top:17px;text-align:center}dialog{max-width:min(560px,94vw);padding:26px;background:#14213b;color:white}dialog::backdrop{background:#020611cc}dialog p,.box h2{margin:12px 0}summary{cursor:pointer;padding:12px 0;font-weight:650}details{border-top:1px solid #354360}details p{margin:7px 0}.metric{font-size:32px;font-weight:750}.result{margin-top:15px;background:#122b38;border-color:#2d6872}.result p{margin-top:5px}
+@media(max-width:740px){.grid{grid-template-columns:1fr;gap:9px}.wire{display:none}.model{padding:13px 58px 13px 65px;align-items:flex-start;text-align:left}.model svg{display:none}.grid{margin-top:12px}.model p{font-size:14px}.request,.box{padding:14px}section{margin-top:14px}nav>*{padding:8px}.track{max-width:115px}body{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main><header><h1>You're the <em>Model Router</em></h1><nav><select id="mode" aria-label="Play mode"><option value="2">Two teams</option><option value="1">Whole class</option></select><button id="help">How to play</button><button id="reset">Restart</button></nav></header>
+<div id="board" aria-live="polite"></div><footer>Classroom simulation &nbsp;·&nbsp; $30 value per request &nbsp;·&nbsp; $20 per human correction &nbsp;·&nbsp; Fictional prices and capabilities</footer></main>
+<dialog id="rules"><h2>Win by earning the highest ROI</h2><p>Project the game. Ask both teams to vote at the same time. Enter each vote by clicking a model or pressing A, B or C. The first choice stays hidden until you reveal both routes. Use Undo to change a vote.</p><p>In this simulation, A handles simple tasks. B can also apply the company’s support rules. C handles all tasks, including conflicting evidence. Assume each model has the necessary records.</p><p>Each request earns $30. If a model falls short, a human fixes the result for $20 on top of the model fee.</p><p>Simplified total cost of ownership (TCO) = model fees + corrections. Return on investment (ROI) = (value − TCO) ÷ TCO × 100.</p><p>After five requests, compare your routes with using C every time. Play again for a second set of cases.</p><form method="dialog"><button class="action">Got it</button></form></dialog>
+<dialog id="confirmBox"><h2>Restart this game?</h2><p>The current votes and scores will be cleared.</p><form method="dialog" class="row"><button value="no">Keep playing</button><button class="action" value="yes">Restart</button></form></dialog>
+<script>
+const decks=[
+[
+['Shipping','Summarize the delivery date in this update. “Order 814 left the warehouse Monday and will arrive Thursday, May 8.”',0,'The date is stated directly. A can extract it without interpreting a policy.'],
+['Customer care','Classify a cracked screen reported on day 12 using our internal warranty codes and replacement rules.',1,'B knows the warranty codes and their eligibility rules. C can do the job for $7 more.'],
+['Shipping','Summarize why the carrier says “delivered,” the warehouse says “on hold,” and the customer reports a missing parcel. Which explanation fits best?',2,'The word “summarize” appeared in round one too. Here the model must weigh conflicting evidence, consider alternatives and flag uncertainty.'],
+['Billing','Extract the invoice number and amount from “Invoice 7421 • Total $845 • Payment due Friday.”',0,'Both fields are explicit. Paying for extra reasoning adds no value here.'],
+['Customer care','A customer writes “I want out.” Classify the ticket under our retention policy and assign the correct internal escalation code.',1,'The message is short, but the required code depends on company rules. B is the lowest-cost model trained for that job.']
+],
+[
+['Returns','Choose the correct disposition code for an opened item under our internal holiday return policy.',1,'B can apply the company’s return rules and map them to a code.'],
+['Operations','Compare two suppliers with conflicting lead times, defect reports and penalties. Recommend a fallback plan and explain the trade-offs.',2,'C can weigh competing risks and compare alternatives across several records.'],
+['Email','Classify this email as praise or a complaint. “Your team fixed everything quickly. Thank you!”',0,'The sentiment is explicit and the labels are ordinary language.'],
+['Support','Summarize the next step for a priority customer using our internal service-level exceptions and escalation rules.',1,'B has the company-specific training to select the right escalation path.'],
+['Operations','Summarize the next step in this note. “The replacement is ready. Please collect it at reception.”',0,'The next step is explicit. The similar wording in the last request hid a more specialized task.']
+]]
+const $=id=>document.getElementById(id), board=$('board'),mode=$('mode'),names=['Small language model','Fine-tuned model','Large language model'],desc=['Simple labels and extraction','Company policies and codes','Complex reasoning and trade-offs'],price=[1,3,10],colors=['#52e9d2','#be9aff','#ffaf65'],letter='ABC',money=v=>(v<0?'−':'')+'$'+Math.abs(v),roi=(v,c)=>Math.round((v-c)/c*100).toLocaleString('en-US')+'%',sum=a=>a.reduce((x,y)=>x+y,0)
+let set=0,n=2,history=[],votes=[],shown=false
+function art(k){
+let paths=''
+for(let i=0;i<15;i++){
+let t=i/14
+paths+=k===0?'<path d="M60 '+(6+43*t)+'l43 21 -43 23 -43 -23Z"/>':k===1?'<rect x="29" y="19" width="62" height="62" rx="11" transform="rotate('+i*6+' 60 50)"/>':'<ellipse cx="60" cy="50" rx="43" ry="19" transform="rotate('+i*12+' 60 50)"/>'
+}
+return '<svg aria-hidden="true" viewBox="0 0 120 100" stroke="currentColor" stroke-width="1.2" fill="currentColor" fill-opacity=".035">'+paths+'</svg>'
+}
+function stats(j){
+let a=history.map(v=>v[j]),fees=sum(a.map(m=>price[m])),fix=20*a.filter((m,i)=>m<decks[set][i][2]).length
+return {fees,fix,c:fees+fix,hits:a.filter((m,i)=>m===decks[set][i][2]).length}
+}
+const team=j=>n===1?'Whole class':['Team Cyan','Team Rose'][j]
+const panels=fn=>'<section class="teams">'+Array.from({length:n},(_,j)=>'<div class="box team" style="--t:'+(j?'#ff9bbf':'#71deff')+'">'+fn(j,stats(j))+'</div>').join('')+'</section>'
+function render(){
+let i=history.length-(shown?1:0),deck=decks[set]
+if(i===5)return finish()
+let [topic,q,key,why]=deck[i],ready=votes.length===n
+board.innerHTML=`<section class="row"><small>Round 0${i+1} / 05</small><div class="track">${deck.map((_,k)=>'<i class="'+(k<=i?'on':'')+'"></i>').join('')}</div><small>Value · $30</small></section>
+<div class="request"><small>Incoming request &nbsp; / &nbsp; ${topic}</small><h2>${q}</h2></div>
+<svg class="wire" aria-hidden="true" viewBox="0 0 900 46" preserveAspectRatio="none">${colors.map((c,k)=>`<g stroke="${c}" stroke-width="2" fill="none"><path id="w${k}" pathLength="100" opacity=".5" d="M450 0 V6 C450 36 ${150+k*300} 6 ${150+k*300} 40 V46"/><use href="#w${k}" class="pulse"/><circle cx="${150+k*300}" cy="43" r="3" fill="${c}"/></g>`).join('')}</svg>
+<div class="grid">${names.map((name,k)=>`<button style="--c:${colors[k]}" class="model ${shown&&key===k?'best':''}" onclick="pick(${k})" ${ready?'disabled':''}><b>${letter[k]}</b><span>$${price[k]}</span>${art(k)}<strong>${name}</strong><p>${desc[k]}</p></button>`).join('')}</div>
+${panels((j,s)=>{let m=votes[j],cost=price[m]+(m<key?20:0);return `<div class="row"><strong>${team(j)}</strong><b>TCO $${s.c} · ROI ${s.c?roi(history.length*30,s.c):'—'}</b></div><p>${shown?letter[m]+' · '+(m<key?'Human correction ($20)':m===key?'Best route':'Passed, $'+(price[m]-price[key])+' extra')+' · $'+cost+' total':m!==undefined?'✓ Vote locked':j===votes.length?'Choose a model above':'Waiting for vote'}</p>`})}
+${shown?`<div class="box result"><strong>Best route · ${letter[key]} for $${price[key]}</strong><p>${why}</p></div>`:''}
+<section class="row"><b>${shown?'$30 earned per team'.replace('per team',n===1?'':'per team'):ready?'Votes locked':team(votes.length)+' · Choose A, B or C'}</b><div>${!shown&&votes.length?'<button onclick="votes.pop();render()">Undo</button> ':''}<button class="action" onclick="advance()" ${ready?'':'disabled'}>${shown?i===4?'View results →':'Next request →':'Reveal costs →'}</button></div></section>`
+}
+function pick(m){if(!shown&&history.length<5&&votes.length<n){votes.push(m);render()}}
+function advance(){if(votes.length!==n)return
+if(shown){shown=false;votes=[];window.scrollTo(0,0)}else{history.push(votes.slice());shown=true}render();if(shown)board.querySelector('.action').scrollIntoView({block:'nearest'})}
+function finish(){
+let d=decks[set],a=stats(0).c,b=n===2?stats(1).c:a,opt=sum(d.map(r=>price[r[2]]))
+board.innerHTML=`<section class="request"><small>Final results · $150 business value each</small><h2>${n===1?'Class ROI · '+roi(150,a):a===b?'It’s a tie!':team(a<b?0:1)+' wins!'}</h2></section>${panels((j,s)=>`<strong>${team(j)}</strong><div class="metric">${roi(150,s.c)} ROI</div><p>$${s.fees} model fees + $${s.fix} corrections = <b>$${s.c} TCO</b></p><p>${money(150-s.c)} net value · ${money(50-s.c)} savings vs. all C</p><p>${s.hits}/5 best routes · ${s.hits===5?'Perfect routing':s.fix?'Review correction costs':'Review excess spend'}</p>`)}
+<section class="box"><h2>What did routing save?</h2><p>Always using C costs $50 for 200% ROI. The best mix costs $${opt} for ${roi(150,opt)} ROI.</p><p>Which request changed your vote? Open a round to review it.</p><br>${d.map(([t,q,k,w],i)=>`<details><summary>${i+1}. ${t} · Best ${letter[k]} &nbsp; / &nbsp; ${history[i].map((m,j)=>team(j)+' '+letter[m]).join(' · ')}</summary><p>${q}</p><p><em>${w}</em></p></details>`).join('')}</section><section class="row"><button onclick="start(set)">Replay these cases</button><button class="action" onclick="start(1-set)">New cases →</button></section>`
+}
+function start(k){set=k;n=+mode.value;history=[];votes=[];shown=false;render();window.scrollTo(0,0)}
+$('help').onclick=()=>$('rules').showModal()
+function restart(){let box=$('confirmBox');if(!history.length&&!votes.length)return start(set);box.returnValue='no';box.onclose=()=>{if(box.returnValue==='yes')start(set);else mode.value=n};box.showModal()}
+mode.onchange=()=>{mode.blur();restart()};$('reset').onclick=restart
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]')||e.target.tagName==='SELECT')return;let m=letter.indexOf(e.key.toUpperCase());if(m>=0)pick(m)})
+render()
+</script></html>
